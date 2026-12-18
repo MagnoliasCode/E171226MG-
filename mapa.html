@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Mapa interactivo — Vernier</title>
+<link rel="icon" href="assets/img/favicon.ico">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="assets/css/vernier.css">
+</head>
+<body data-pagina="mapa" class="pagina-mapa">
+<div class="app">
+  <aside id="sidebar"></aside>
+  <div class="principal">
+    <header id="topbar"></header>
+    <main class="contenido" id="contenido">
+      <!-- HUD: capas, color de los puntos y acciones -->
+      <div class="hud">
+        <div class="hud-grupo" id="hud_capas"><span class="label">Capas //</span></div>
+        <div class="hud-grupo">
+          <span class="label">Colorear //</span>
+          <div class="desplegable" id="colorear">
+            <button type="button" class="pill activa" aria-haspopup="listbox"><span id="colorear_texto">—</span><span class="material-symbols-outlined ico-16 chevron">expand_more</span></button>
+            <div class="lista" role="listbox" id="colorear_lista"></div>
+          </div>
+        </div>
+        <div class="hud-grupo" style="margin-left:auto">
+          <button type="button" class="btn btn-sm" id="btn_resumen"><span class="material-symbols-outlined ico-16">query_stats</span>Resumen de la vista</button>
+        </div>
+      </div>
+
+      <div class="mapa-fila">
+        <!-- Filtros sobre las respuestas -->
+        <div class="filtros" id="filtros">
+          <div class="filtros-cab"><span class="label">Filtros</span>
+            <button type="button" class="pill" id="filtros_toggle" title="Contraer o expandir filtros" style="padding:6px"><span class="material-symbols-outlined ico-18" id="filtros_icono">chevron_left</span></button></div>
+          <div class="filtros-cuerpo" id="filtros_cuerpo"></div>
+          <div class="filtros-pie">
+            <button type="button" class="btn btn-sec" id="quitar_filtros">Quitar filtros</button>
+            <div class="contador-filtros" id="contador_filtros"></div>
+          </div>
+        </div>
+        <div class="mapa-area">
+          <div id="mapa"></div>
+          <div class="simbologia" id="simbologia">
+            <div class="simbologia-cab" id="simbologia_cab"><span class="label">Simbología</span><span class="material-symbols-outlined ico-18 chevron">expand_less</span></div>
+            <div class="simbologia-cuerpo" id="simbologia_cuerpo"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabla de respuestas filtradas -->
+      <div class="tabla-panel cerrado" id="tabla_panel">
+        <div class="tabla-panel-cab">
+          <button type="button" class="titulo" id="tabla_toggle"><span id="tabla_titulo">Tabla de datos</span><span class="material-symbols-outlined ico-18" id="tabla_icono">expand_less</span></button>
+          <button type="button" class="btn btn-sm btn-sec" id="tabla_csv" title="Descarga las respuestas filtradas con todas las columnas">Descargar CSV</button>
+        </div>
+        <div class="tabla-wrap"><table class="tabla tabla-datos" id="tabla_datos"><thead></thead><tbody></tbody></table></div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- Resumen de la vista -->
+<div class="modal" id="modal" hidden>
+  <div class="modal-panel" role="dialog" aria-modal="true">
+    <div class="modal-cab"><span class="label" id="modal_titulo">Resumen de la vista</span>
+      <button type="button" class="modal-cerrar" id="modal_cerrar" title="Cerrar"><span class="material-symbols-outlined">close</span></button></div>
+    <div class="modal-cuerpo" id="modal_cuerpo"></div>
+  </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="assets/js/capas-arcgis-leaflet.js"></script>
+<script src="datos/resGuerrero.js"></script>
+<script src="datos/locGuerrero.js"></script>
+<script src="datos/estudio.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/reporte.js"></script>
+<script src="assets/js/mapa.js"></script>
+</body>
+</html>
